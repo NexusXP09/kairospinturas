@@ -1,0 +1,11 @@
+# Kairós website
+- [x] Build the selected light photographic design with the original logo.
+- [x] Verify navigation, dialogs, images and small-screen layout.
+- [x] Expand services to six and add nine-photo expandable gallery.
+- [x] Add benefits, process, example reviews, prominent quote section and complete footer.
+- [x] Add sticky navigation, functional cookie preferences and privacy policy page.
+- [x] Verify interactions, consent rules and page layout.
+- [ ] Await real WhatsApp number, real project photographs and real reviews from the owner.
+- [x] Refine benefit rows, bold titles, translucent scrolling header, gallery baseline, orange text and footer alignment.
+- [x] Add Paymark-inspired staggered card entrances and replace the logo with the owner's uploaded horizontal artwork.
+- [x] Update opening copy and spacing, remove benefit numbers and redesign the five-step process from the supplied references.
