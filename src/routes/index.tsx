@@ -4,12 +4,15 @@ import { ArrowRight, ArrowLeft, Menu, X, MessageCircle, Sparkles, Layers, Users,
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { KairosLogo } from "@/components/kairos-logo";
-import livingRoom from "@/assets/living-room.jpg";
-import facade from "@/assets/facade.jpg";
-import texture from "@/assets/texture.jpg";
-import interior from "@/assets/interior.jpg";
+import porchHouse from "@/assets/casa-varanda.webp";
+import blueHouse from "@/assets/casa-azul-piscina.jpg";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
+import house from "@/assets/residencia-fachada.jpg";
+import facade from "@/assets/fachada-casa-branca.jpg";
+import texture from "@/assets/textura-rolo.jpg";
+import interior from "@/assets/acabamento-interno.jpg";
 import residential from "@/assets/residential.jpg";
-import commercial from "@/assets/commercial.jpg";
+import commercial from "@/assets/comercial-galpao.jpg";
 import waterproofing from "@/assets/waterproofing.jpg";
 import corridor from "@/assets/corridor.jpg";
 import { SiteFooter } from "@/components/site-footer";
@@ -36,9 +39,9 @@ const services = [
 ];
 
 const gallery = [
-  { image: residential, title: "Fachada residencial" }, { image: livingRoom, title: "Sala de estar" }, { image: texture, title: "Textura de parede" },
+  { image: porchHouse, title: "Casa com varanda" }, { image: house, title: "Fachada de sobrado" }, { image: texture, title: "Textura de parede" },
   { image: corridor, title: "Corredor interno" }, { image: commercial, title: "Espaço comercial" }, { image: facade, title: "Pintura externa" },
-  { image: interior, title: "Pintura interna" }, { image: waterproofing, title: "Impermeabilização de superfície" }, { image: livingRoom, title: "Acabamento de sala" },
+  { image: interior, title: "Pintura interna" }, { image: waterproofing, title: "Impermeabilização de superfície" }, { image: blueHouse, title: "Fachada em azul e cinza" },
 ];
 const benefits = [
   { icon: Sparkles, title: "Acabamento profissional", text: "Preparação das superfícies, cobertura uniforme e acabamento das bordas." },
@@ -55,12 +58,15 @@ const steps = [
   ["Execução do serviço", "Proteção, preparo e aplicação conforme o combinado."],
   ["Entrega do projeto", "Conferência do acabamento e limpeza final do local."],
 ];
-const reviews = ["O cuidado com a proteção dos móveis e o acabamento das paredes fez toda a diferença.", "A textura da fachada trouxe uma nova personalidade para a casa.", "Atendimento atencioso e uma proposta pensada para o que o nosso espaço precisava."];
+const reviews = [
+  { name: "José M.", text: "Cumpriu o prazo combinado e o cuidado com os detalhes superou as expectativas." },
+  { name: "Pedro L.", text: "Agilidade na execução e zero dor de cabeça. O escritório ficou impecável." },
+  { name: "Monica S.", text: "Fiquei impressionada com o capricho. Parecia uma outra casa!" },
+];
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<(typeof services)[number] | null>(null);
-  const [contactOpen, setContactOpen] = useState(false);
   const [allServicesOpen, setAllServicesOpen] = useState(false);
   const [photo, setPhoto] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -100,16 +106,16 @@ function Index() {
       <nav aria-label="Navegação principal" className={`site-nav ${menuOpen ? "is-open" : ""}`}>
         <a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#projetos" onClick={closeMenu}>Galeria</a><a href="#como-funciona" onClick={closeMenu}>Como funciona</a><a href="#contato" onClick={closeMenu}>Contato</a>
       </nav>
-      <div className="header-actions"><Button variant="ink" className="px-5 h-10 text-xs" onClick={() => setContactOpen(true)}>Orçamento <ArrowRight /></Button><Button variant="ghost" size="icon" className="mobile-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+      <div className="header-actions"><Button variant="ink" className="px-5 h-10 text-xs" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Orçamento <ArrowRight /></a></Button><Button variant="ghost" size="icon" className="mobile-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </header></div>
     <main>
       <section className="hero-grid site-wrap" aria-labelledby="hero-title">
         <div>
           <h1 id="hero-title" className="hero-title"><span>Pintura que</span> <span className="text-accent">transforma.</span> <span>Acabamento que</span> <span className="text-accent">impressiona.</span></h1>
           <p className="hero-copy">Pintura residencial e comercial, fachadas, texturas e acabamentos especiais. Qualidade e cuidado em cada detalhe para transformar seus ambientes.</p>
-          <div className="hero-buttons"><Button variant="brand" className="h-12 px-6 text-xs" onClick={() => setContactOpen(true)}>Solicitar orçamento <ArrowRight /></Button><Button variant="paper" className="h-12 px-6 text-xs" asChild><a href="#servicos">Conhecer serviços</a></Button></div>
+          <div className="hero-buttons"><Button variant="brand" className="h-12 px-6 text-xs" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Solicitar orçamento <ArrowRight /></a></Button><Button variant="paper" className="h-12 px-6 text-xs" asChild><a href="#servicos">Conhecer serviços</a></Button></div>
         </div>
-        <figure className="hero-photo"><img src={livingRoom} alt="Sala iluminada com parede em tom terracota e acabamento fosco" width={1200} height={912} fetchPriority="high"/></figure>
+        <figure className="hero-photo"><img src={house} alt="Fachada de sobrado pintada em tons de bege com detalhes em marrom" width={1200} height={912} fetchPriority="high"/></figure>
       </section>
       <section id="servicos" className="services-section site-wrap" aria-labelledby="services-title">
         <div className="section-heading"><div><h2 id="services-title">Serviços</h2></div><Button variant="editorial" className="text-xs" onClick={() => setAllServicesOpen(true)}>Todos os serviços <ArrowRight /></Button></div>
@@ -118,13 +124,12 @@ function Index() {
       <section id="projetos" className="content-section site-wrap" aria-labelledby="gallery-title"><div className="section-heading"><div><h2 id="gallery-title">Galeria</h2></div></div><div className="photo-grid">{gallery.map((item, i) => <Button key={item.title} variant="ghost" className={`gallery-item gallery-item-${i + 1}`} onClick={() => setPhoto(i)} aria-label={`Ampliar foto: ${item.title}`}><img src={item.image} alt={`${item.title}`} width={1024} height={1024} loading="lazy"/></Button>)}</div></section>
       <section id="porque-kairos" className="benefits-band"><div className="site-wrap content-section"><div className="section-heading"><div><h2>Por que contratar a Kairós</h2></div></div><div className="benefits-grid">{benefits.map((item, i) => <article key={item.title} className={`benefit-card ${i === 0 ? "benefit-featured" : ""}`}><div className="benefit-top"><item.icon/></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
       <section id="como-funciona" className="content-section site-wrap"><div className="section-heading"><div><h2>Como funciona</h2></div></div><ol className="process-grid">{steps.map(([title, text], i) => <li key={title}><span className="step-number">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>
-      <section id="avaliacoes" className="reviews-band"><div className="content-section site-wrap"><div className="section-heading"><div><h2>O que clientes dizem</h2></div></div><p className="section-summary">Depoimentos demonstrativos. Avaliações reais serão adicionadas em breve.</p><div className="reviews-grid">{reviews.map((review, i) => <article className="review-card" key={review}><div className="review-stars" aria-label="Avaliação demonstrativa de cinco estrelas">{Array.from({length:5}, (_, s) => <Star key={s}/>)}</div><blockquote>“{review}”</blockquote><b>Cliente exemplo {i + 1}</b><small>Depoimento fictício · apenas ilustrativo</small></article>)}</div></div></section>
-      <section id="contato" className="quote-band" aria-labelledby="contact-title"><div className="site-wrap"><h2 id="contact-title">Solicite um orçamento</h2><p>Informe o serviço desejado e as medidas aproximadas do imóvel para solicitar um orçamento.</p><Button variant="paper" className="h-12 px-7" onClick={() => setContactOpen(true)}><MessageCircle/> Solicitar meu orçamento <ArrowRight/></Button></div></section>
+      <section id="avaliacoes" className="reviews-band"><div className="content-section site-wrap"><div className="section-heading"><div><h2>O que clientes dizem</h2></div></div><p className="section-summary">Depoimentos demonstrativos. Avaliações reais serão adicionadas em breve.</p><div className="reviews-grid">{reviews.map(review => <article className="review-card" key={review.name}><div className="review-stars" aria-label="Avaliação de cinco estrelas">{Array.from({length:5}, (_, s) => <Star key={s}/>)}</div><blockquote>“{review.text}”</blockquote><div className="review-author"><span className="review-avatar" aria-hidden="true">{review.name.charAt(0)}</span><b>{review.name}</b></div></article>)}</div></div></section>
+      <section id="contato" className="quote-band" aria-labelledby="contact-title"><div className="site-wrap"><h2 id="contact-title">Solicite um orçamento</h2><p>Informe o serviço desejado e as medidas aproximadas do imóvel para solicitar um orçamento.</p><Button variant="paper" className="h-12 px-7" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle/> Solicitar meu orçamento <ArrowRight/></a></Button></div></section>
     </main>
-    <SiteFooter onContact={() => setContactOpen(true)}/>
+    <SiteFooter/>
     <Dialog open={photo !== null} onOpenChange={open => { if (!open) setPhoto(null); }}><DialogContent className="lightbox">{photo !== null && <><DialogTitle>{gallery[photo]?.title}</DialogTitle><DialogDescription className="sr-only">Visualização ampliada da foto. Use os botões para navegar pela galeria.</DialogDescription><img className="lightbox-image" src={gallery[photo]?.image} alt={gallery[photo]?.title}/><div className="lightbox-controls"><Button variant="outline" size="icon" aria-label="Foto anterior" onClick={() => setPhoto((photo + gallery.length - 1) % gallery.length)}><ArrowLeft/></Button><span>{photo + 1} / {gallery.length}</span><Button variant="outline" size="icon" aria-label="Próxima foto" onClick={() => setPhoto((photo + 1) % gallery.length)}><ArrowRight/></Button></div></>}</DialogContent></Dialog>
-    <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent>{selected && <><DialogTitle>{selected.title}</DialogTitle><img src={selected.image} alt={selected.title} width={944} height={704} className="detail-image"/><DialogDescription>{selected.description}</DialogDescription><ul className="detail-list">{selected.details.map(detail => <li key={detail}>{detail}</li>)}</ul><Button variant="brand" onClick={() => {setSelected(null);setContactOpen(true);}}>Solicitar orçamento <ArrowRight /></Button></>}</DialogContent></Dialog>
-    <Dialog open={allServicesOpen} onOpenChange={setAllServicesOpen}><DialogContent><DialogTitle>Serviços para o seu imóvel</DialogTitle><DialogDescription>Pintura, preparo e acabamentos para dentro e fora de casa.</DialogDescription><ul className="detail-list">{services.map(service => <li key={service.id}>{service.title}</li>)}</ul><Button variant="brand" onClick={() => {setAllServicesOpen(false);setContactOpen(true);}}>Solicitar orçamento <ArrowRight /></Button></DialogContent></Dialog>
-    <Dialog open={contactOpen} onOpenChange={setContactOpen}><DialogContent><DialogTitle>Solicitar orçamento</DialogTitle><DialogDescription>O contato de atendimento da Kairós estará disponível em breve.</DialogDescription><p className="text-sm leading-relaxed text-muted-foreground">Para uma proposta personalizada, tenha em mãos fotos do imóvel, medidas aproximadas e o tipo de pintura ou textura que você deseja.</p></DialogContent></Dialog>
+    <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent>{selected && <><DialogTitle>{selected.title}</DialogTitle><img src={selected.image} alt={selected.title} width={944} height={704} className="detail-image"/><DialogDescription>{selected.description}</DialogDescription><ul className="detail-list">{selected.details.map(detail => <li key={detail}>{detail}</li>)}</ul><Button variant="brand" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setSelected(null)}>Solicitar orçamento <ArrowRight /></a></Button></>}</DialogContent></Dialog>
+    <Dialog open={allServicesOpen} onOpenChange={setAllServicesOpen}><DialogContent><DialogTitle>Serviços para o seu imóvel</DialogTitle><DialogDescription>Pintura, preparo e acabamentos para dentro e fora de casa.</DialogDescription><ul className="detail-list">{services.map(service => <li key={service.id}>{service.title}</li>)}</ul><Button variant="brand" asChild><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setAllServicesOpen(false)}>Solicitar orçamento <ArrowRight /></a></Button></DialogContent></Dialog>
   </div>;
 }
