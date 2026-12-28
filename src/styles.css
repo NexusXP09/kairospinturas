@@ -180,3 +180,4 @@
 .review-author b{margin:0;}
 .review-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;font-size:15px;}
 .footer-bottom>.footer-credit{gap:6px;}
+.footer-credit a{display:flex;}
